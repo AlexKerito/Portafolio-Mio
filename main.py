@@ -22,8 +22,12 @@ def process_form():
     with open("resultado.txt", "w", encoding = "utf-8") as File:
         File.write(f"Email = {email}; Commentary = {text}")
 
+    Notificate = False
 
-    return render_template('index.html', button_python=button_python,button_discord=button_discord, button_html=button_html, button_db=button_db)
+    if email and text:
+        Notificate = True
+
+    return render_template('index.html', button_python=button_python,button_discord=button_discord, button_html=button_html, button_db=button_db, Notificate=Notificate)
 
 
 if __name__ == "__main__":
